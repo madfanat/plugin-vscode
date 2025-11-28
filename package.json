@@ -1,0 +1,40 @@
+{
+  "name": "c-cast-killer",
+  "displayName": "Goodbye, C-Style",
+  "description": "c-style to static_cast/reinterpret_cast",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.3"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "c-cast-killer.replace",
+        "title": "c-style to static_cast/reinterpret_cast"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "c-cast-killer.replace",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus && resourceLangId == cpp"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.3",
+    "@types/node": "25.x",
+    "typescript": "^5.1.3"
+  }
+}
